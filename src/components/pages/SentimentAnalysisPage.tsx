@@ -7,8 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Upload, BarChart3, PieChart, FileText, Smile, Frown, Meh } from 'lucide-react';
-import { PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import { BarChart3, PieChart, FileText, Smile, Frown, Meh } from 'lucide-react';
+import { PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
 interface SentimentResult {
   text: string;
@@ -230,7 +230,10 @@ export function SentimentAnalysisPage() {
                               outerRadius={90}
                               innerRadius={40}
                               dataKey="value"
-                              label={({ name, value, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                              label={(props) => {
+                                const { name, percent } = props as { name: string; percent?: number };
+                                return percent !== undefined ? `${name}: ${(percent * 100).toFixed(0)}%` : name;
+                              }}
                               labelLine={false}
                             >
                               {sentimentStats.map((entry, index) => (
