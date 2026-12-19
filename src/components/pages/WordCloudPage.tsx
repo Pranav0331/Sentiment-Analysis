@@ -90,8 +90,8 @@ Digital transformation is essential for modern governance.
   };
 
   return (
-    <div className="min-h-screen pt-8 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full pt-8 pb-16">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -176,7 +176,7 @@ Digital transformation is essential for modern governance.
 
             {/* Word Cloud Visualization */}
             <div className="lg:col-span-2">
-              <Card className="h-full min-h-[600px]">
+              <Card className="h-full min-h-[400px] sm:min-h-[500px] lg:min-h-[600px]">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Sparkles className="w-5 h-5 mr-2" />

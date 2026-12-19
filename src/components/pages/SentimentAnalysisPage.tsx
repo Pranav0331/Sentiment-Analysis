@@ -111,8 +111,8 @@ export function SentimentAnalysisPage() {
   const sentimentStats = getSentimentStats();
 
   return (
-    <div className="min-h-screen pt-6 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full pt-8 pb-16">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -128,7 +128,7 @@ export function SentimentAnalysisPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className={sentimentStats ? "grid grid-cols-1 lg:grid-cols-3 gap-6" : "w-full max-w-2xl mx-auto"}>
             {/* Input Section */}
             <Card>
               <CardHeader>
@@ -379,9 +379,9 @@ export function SentimentAnalysisPage() {
                       transition={{ duration: 0.3, delay: index * 0.1 }}
                       className="p-4 rounded-lg border bg-slate-50"
                     >
-                      <div className="flex justify-between items-start mb-2">
-                        <p className="text-sm flex-1 pr-4">{result.text}</p>
-                        <div className="flex items-center space-x-2">
+                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
+                        <p className="text-sm flex-1 sm:pr-4 break-words">{result.text}</p>
+                        <div className="flex items-center space-x-2 flex-shrink-0">
                           {getSentimentIcon(result.sentiment)}
                           <Badge
                             variant="outline"

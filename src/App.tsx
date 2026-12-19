@@ -32,9 +32,9 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+    <div className="min-h-screen w-full overflow-x-clip bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       <Navigation currentPage={currentPage} onNavigate={setCurrentPage} />
-      <main className="pt-16">
+      <main className="w-full pt-16">
         {renderPage()}
       </main>
     </div>

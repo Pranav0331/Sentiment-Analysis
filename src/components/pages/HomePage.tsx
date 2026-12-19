@@ -63,9 +63,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen w-full">
       {/* Hero Section */}
-      <section className="relative pt-16 pb-24 overflow-hidden">
+      <section className="relative w-full pt-16 pb-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-cyan-600/20" />
         <motion.div 
           className="absolute inset-0 bg-grid-pattern opacity-5"
@@ -158,7 +158,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-white/50 backdrop-blur-sm">
+      <section className="w-full py-16 bg-white/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -211,7 +211,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Scrolling Banner */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 overflow-hidden">
+      <section className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 overflow-hidden">
         <motion.div
           className="whitespace-nowrap"
           animate={{ x: ['100%', '-100%'] }}
@@ -230,7 +230,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Trusted By Section */}
-      <section className="py-16 bg-slate-50">
+      <section className="w-full py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -253,7 +253,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-white">
+      <section className="w-full py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {[
@@ -283,11 +283,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12">
+      <footer className="w-full bg-slate-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-6 md:mb-0">
-              <div className="flex items-center">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start">
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
                   <BarChart3 className="w-5 h-5 text-white" />
                 </div>
@@ -296,7 +296,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <p className="text-slate-400 mt-2">This portal is a prototype for SIH Hackathon 2025</p>
             </div>
             
-            <div className="flex space-x-6">
+            <div className="flex flex-wrap justify-center gap-6">
               {['About', 'Contact', 'GitHub', 'LinkedIn'].map((link) => (
                 <a
                   key={link}

@@ -189,8 +189,8 @@ export function LiveAnalysisPage() {
   ];
 
   return (
-    <div className="min-h-screen pt-8 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full pt-8 pb-16">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -291,7 +291,7 @@ export function LiveAnalysisPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     {Object.entries(overallStats).map(([sentiment, count]) => (
                       <div key={sentiment} className="text-center p-4 bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg">
                         <div className="text-3xl font-bold text-slate-900">{count}</div>
@@ -414,17 +414,17 @@ export function LiveAnalysisPage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.05 }}
-                    className="flex items-start justify-between p-4 bg-slate-50 rounded-lg"
+                    className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 p-4 bg-slate-50 rounded-lg"
                   >
-                    <div className="flex-1 pr-4">
-                      <p className="text-slate-800 mb-2">{comment.text}</p>
+                    <div className="flex-1 sm:pr-4 min-w-0">
+                      <p className="text-slate-800 mb-2 break-words">{comment.text}</p>
                       <div className="flex items-center space-x-2 text-xs text-slate-500">
                         <span>{comment.timestamp.toLocaleTimeString()}</span>
                         <span>•</span>
                         <span>Confidence: {(comment.confidence * 100).toFixed(1)}%</span>
                       </div>
                     </div>
-                    <div className="flex items-center">
+                    <div className="flex items-center flex-shrink-0">
                       {getSentimentIcon(comment.sentiment)}
                       <Badge className={`ml-2 ${getSentimentColor(comment.sentiment)}`}>
                         {comment.sentiment}
